@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h4 class="mb-3">Camera Dashboard</h4>
+<div class="row mb-4">
+  <div class="col-lg-3">
+    <div class="card h-100">
+      <div class="card-body">
+        <h6>Add Camera</h6>
+        <form method="post" action="{{ url_for('add_camera') }}">
+          <div class="mb-2">
+            <input class="form-control form-control-sm" name="rtsp_url" placeholder="rtsp://..." required>
+          </div>
+          <button class="btn btn-sm btn-primary w-100" type="submit">Add</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-9">
+    <div class="row" id="camera-grid">
+      <!-- dynamically injected -->
+    </div>
+  </div>
+</div>
+<hr>
+<h5 id="alerts">Live Alerts</h5>
+<div id="live-alerts" class="row g-2"></div>
+{% endblock %}

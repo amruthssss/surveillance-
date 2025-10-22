@@ -1,0 +1,6 @@
+body { font-family: system-ui, Arial, sans-serif; }
+#camera-grid .cam-card { position: relative; }
+.alert-popup { min-width: 260px; }
+.badge-risk-high { background: #dc3545; }
+.badge-risk-medium { background: #ffc107; color:#222; }
+.badge-risk-low { background: #198754; }

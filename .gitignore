@@ -1,0 +1,42 @@
+# Large files
+datasets/
+*.zip
+*.tar.gz
+runs/
+
+# Models (download separately)
+models/*.pt
+models/*.pth
+models/*.h5
+models/*.keras
+models/*.pkl
+
+# Videos
+*.mp4
+*.avi
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# Node
+node_modules/
+
+# Environment
+.env
+.venv/
+venv/
+
+# Logs
+*.log
+data/logs/
+data/uploads/
+
+# IDE
+.vscode/
+.idea/
+*.swp
