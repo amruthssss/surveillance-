@@ -16,9 +16,14 @@ class AudioWrapper:
         self.model = None
         if torch:
             try:
+                # Try TorchScript first
                 self.model = torch.jit.load(path, map_location=device)
             except Exception:
-                self.model = None
+                try:
+                    # Try regular load with weights_only=False for older models
+                    self.model = torch.load(path, map_location=device, weights_only=False)
+                except Exception:
+                    self.model = None
         self.labels = ['gunshot', 'scream', 'glass_break', 'silence']
 
     def predict(self, wav_tensor) -> Tuple[str, float]:
